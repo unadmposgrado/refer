@@ -37,7 +37,6 @@ export function initAIDeclaration(container) {
       Las herramientas de Inteligencia Artificial Generativa no se consideran autoras de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y declarar su uso de manera transparente.
 <br><br>
 Completa los siguientes datos sobre las herramientas de IA que utilizaste, las fechas y el tipo de asistencia que recibiste. Con esta información, la aplicación generará un ejemplo de declaratoria de uso de Inteligencia Artificial Generativa.
-<br><br>
 Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso que hiciste de estas herramientas en tu actividad académica.
     </p>
     <form id="aiDeclarationForm" class="form" novalidate>
