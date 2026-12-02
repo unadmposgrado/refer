@@ -1036,6 +1036,10 @@ main.container {
   text-align: left;
 }
 
+.welcome-text.welcome-text--justified {
+  text-align: justify;
+}
+
 .welcome-text.ai-declaration-warning {
   background: #fff3cd;
   border: 2px solid #dc3545;
