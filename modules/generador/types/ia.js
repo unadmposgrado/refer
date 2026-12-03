@@ -28,7 +28,6 @@ export function initIA(container) {
   if (!container) return;
 
   const referenceEl = document.getElementById('reference');
-  const copyBtn = document.getElementById('copyBtn');
 
   function getEl(selector) {
     return container.querySelector(selector);
@@ -421,25 +420,6 @@ export function initIA(container) {
       }
     })();
   });
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async function(){
-      const text = referenceEl.textContent && referenceEl.textContent.trim();
-      if(!text){
-        copyBtn.setAttribute('aria-disabled','true');
-        return;
-      }
-      try{
-        await navigator.clipboard.writeText(text);
-        copyBtn.textContent = 'Copiado ✓';
-        setTimeout(()=> copyBtn.textContent = copyBtn.dataset.copyLabel || 'Copiar referencia', 2000);
-      }catch(e){
-        console.error('No se pudo copiar', e);
-        copyBtn.textContent = 'Error al copiar';
-        setTimeout(()=> copyBtn.textContent = copyBtn.dataset.copyLabel || 'Copiar referencia', 2000);
-      }
-    });
-  }
 
   // Inicializar datos y listeners
   loadModels();

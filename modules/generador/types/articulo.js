@@ -521,5 +521,5 @@ export function initArticulo(container) {
   });
 
   // No crear ni manejar listeners de copiar local en el módulo Artículo.
-  // El botón global #copyBtn ya se maneja por initIA (y persiste en la página).
+  // El botón global de copia se gestiona desde generador.js.
 }

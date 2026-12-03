@@ -8,13 +8,55 @@ import { initTablaFigura } from './types/tablaFigura.js';
 const container = document.getElementById('generatorContainer');
 const selector = document.getElementById('sourceTypeSelect');
 const formTemplate = container ? container.innerHTML : '';
+const copyBtn = document.getElementById('copyBtn');
+const reference = document.getElementById('reference');
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textArea = document.createElement('textarea');
+  textArea.value = text;
+  textArea.setAttribute('readonly', '');
+  textArea.style.position = 'fixed';
+  textArea.style.opacity = '0';
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try {
+    if (!document.execCommand('copy')) {
+      throw new Error('El navegador no permitió copiar al portapapeles.');
+    }
+  } finally {
+    textArea.remove();
+  }
+}
+
+if (copyBtn) {
+  copyBtn.addEventListener('click', async () => {
+    const text = reference?.textContent.trim();
+    if (!text) return;
+
+    try {
+      await copyText(text);
+      copyBtn.textContent = 'Copiado ✓';
+    } catch (error) {
+      console.error('No se pudo copiar', error);
+      copyBtn.textContent = 'Error al copiar';
+    }
+
+    setTimeout(() => {
+      copyBtn.textContent = copyBtn.dataset.copyLabel || 'Copiar referencia';
+    }, 2000);
+  });
+}
 
 function loadType(type) {
   if (!container) return;
   container.innerHTML = '';
-  const copyBtn = document.getElementById('copyBtn');
   const resultTitle = document.getElementById('result-title');
-  const reference = document.getElementById('reference');
   const isAIDeclaration = type === 'ai-declaration';
 
   if (copyBtn) {
