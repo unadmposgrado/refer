@@ -32,13 +32,30 @@ export function initAIDeclaration(container) {
           flex: 0 0 220px;
         }
       }
+      #aiDeclarationInstructions {
+        margin: 1rem 0;
+      }
+      #aiDeclarationInstructions p {
+        margin: 0.75rem 0 0;
+      }
+      #aiDeclarationInstructions ol {
+        margin: 0;
+        padding-left: 1.5rem;
+      }
     </style>
     <p class="welcome-text ai-declaration-warning">
       Las herramientas de Inteligencia Artificial Generativa no se consideran autoras de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y declarar su uso de manera transparente.
-<br><br>
-Completa los siguientes datos sobre las herramientas de IA que utilizaste, las fechas y el tipo de asistencia que recibiste. Con esta información, la aplicación generará un ejemplo de declaratoria de uso de Inteligencia Artificial Generativa.
-Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso que hiciste de estas herramientas en tu actividad académica.
     </p>
+    <div id="aiDeclarationInstructions" class="welcome-text">
+      <strong>Instrucciones:</strong>
+      <ol>
+        <li>Selecciona todos los tipos de ayuda que hayas recibido de la inteligencia artificial generativa (puedes seleccionar más de uno).</li>
+        <li>Selecciona todas las herramientas de IA que hayas utilizado. Al seleccionar una herramienta, abajo aparecerán los campos relacionados que deberás llenar (Nombre de la herramienta, versión, fecha de uso).</li>
+        <li>Escribe el tema o actividad académica en la que utilizaste asistencia de la inteligencia artificial.</li>
+        <li>Da clic en el botón Generar ejemplo.</li>
+      </ol>
+      <p>La aplicación generará un ejemplo de declaratoria de uso de Inteligencia Artificial Generativa. Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso que hiciste de estas herramientas en tu actividad académica.</p>
+    </div>
     <form id="aiDeclarationForm" class="form" novalidate>
       <fieldset>
         <legend>Datos para la declaratoria</legend>
@@ -63,7 +80,7 @@ Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso 
         </div>
         <div id="toolDetails"></div>
         <div class="form-row">
-          <label for="aiAcademicActivity">Tema o actividad académica<span class="required">*</span></label>
+          <label for="aiAcademicActivity">Título del trabajo<span class="required">*</span></label>
           <textarea id="aiAcademicActivity" name="activity" rows="5" required placeholder="Ej. El uso de la inteligencia artificial con integridad académica."></textarea>
         </div>
       </fieldset>
@@ -287,7 +304,7 @@ Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso 
           index,
           key,
           field: 'model',
-          labelText: `Modelo utilizado (${toolLabel})`,
+          labelText: `Versión utilizada (${toolLabel})`,
           type: 'text',
           value: values.model,
           required: false

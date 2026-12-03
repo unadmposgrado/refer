@@ -55,7 +55,7 @@ function loadType(type) {
 }
 
 // inicial
-loadType('ia');
+loadType(selector?.value || 'book');
 
 // cambio dinámico
 if (selector) {
