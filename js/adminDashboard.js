@@ -22,6 +22,7 @@ const NON_IA_MODEL_ICONS = {
   book: '📘',
   article: '📄',
   web: '🌐',
+  video_presentation: '📽️',
   thesis: '🎓',
   tesis: '🎓',
   informe: '📑',
@@ -925,7 +926,7 @@ async function renderGlobalCitationHistory() {
       containerTbl.innerHTML = '<p>No hay registros.</p>';
       return;
     }
-    let html = '<table class="admin-table"><thead><tr><th class="history-date-col">Fecha</th><th>Usuario</th><th>Programa</th><th>Tipo</th><th>📖</th><th>Detalle</th></tr></thead><tbody>';
+    let html = '<table class="admin-table"><thead><tr><th class="history-date-col">Fecha</th><th>Usuario</th><th>Programa</th><th>Tipo</th><th>Type</th><th>Detalle</th></tr></thead><tbody>';
     pageItems.forEach(c => {
       // format fecha+hora sin segundos para el historial global
       const date = c.created_at ? new Date(c.created_at).toLocaleString('es-ES', {
@@ -946,7 +947,8 @@ async function renderGlobalCitationHistory() {
         book: 'Libro',
         article: 'Artículo',
         web: 'Web',
-        table_figure: /^Tabla\s/i.test(c.citation_text || '') ? 'Tabla' : 'Figura'
+        table_figure: /^Tabla\s/i.test(c.citation_text || '') ? 'Tabla' : 'Figura',
+        video_presentation: /^Presentación\s/i.test(c.citation_text || '') ? 'Presentación' : 'Video'
       };
       const tipo = typeMap[rawType] || rawType || 'Desconocido';
 
