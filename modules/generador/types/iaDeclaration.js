@@ -26,6 +26,10 @@ export function initAIDeclaration(container) {
         width: 100%;
         min-width: 0;
       }
+      #aiDeclarationForm ~ .ai-declaration-warning,
+      .ai-declaration-warning {
+        text-align: justify;
+      }
       @media (min-width: 640px) {
         #aiDeclarationForm .declaration-row-label {
           width: 220px;
@@ -34,25 +38,31 @@ export function initAIDeclaration(container) {
       }
       #aiDeclarationInstructions {
         margin: 1rem 0;
+        text-align: justify;
       }
       #aiDeclarationInstructions p {
         margin: 0.75rem 0 0;
+        text-align: justify;
       }
       #aiDeclarationInstructions ol {
         margin: 0;
         padding-left: 1.5rem;
       }
+      #aiDeclarationInstructions li::marker {
+        color: #000;
+        font-weight: 700;
+      }
     </style>
     <p class="welcome-text ai-declaration-warning">
-      Las herramientas de Inteligencia Artificial Generativa no se consideran autoras de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y declarar su uso de manera transparente.
+      Las herramientas de Inteligencia Artificial Generativa <b>no se consideran autoras</b> de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y <b>declarar</b> su uso de manera transparente.
     </p>
     <div id="aiDeclarationInstructions" class="welcome-text">
-      <strong>Instrucciones:</strong>
+      <b>Instrucciones:</b>
       <ol>
         <li>Selecciona todos los tipos de ayuda que hayas recibido de la inteligencia artificial generativa (puedes seleccionar más de uno).</li>
         <li>Selecciona todas las herramientas de IA que hayas utilizado. Al seleccionar una herramienta, abajo aparecerán los campos relacionados que deberás llenar (Nombre de la herramienta, versión, fecha de uso).</li>
         <li>Escribe el tema o actividad académica en la que utilizaste asistencia de la inteligencia artificial.</li>
-        <li>Da clic en el botón Generar ejemplo.</li>
+        <li>Da clic en el botón "Generar ejemplo"</li>
       </ol>
       <p>La aplicación generará un ejemplo de declaratoria de uso de Inteligencia Artificial Generativa. Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso que hiciste de estas herramientas en tu actividad académica.</p>
     </div>
