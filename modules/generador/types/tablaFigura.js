@@ -5,6 +5,9 @@ export function initTablaFigura(container) {
   if (!container) return;
 
   container.innerHTML = `
+    <p class="welcome-text ai-declaration-warning">
+      <b>Importante:</b> Las referencias de tipo <em>Tabla</em> y <em>Figura</em> que genera esta aplicación están destinadas a colocarse como nota o fuente al pie de la tabla o figura correspondiente. <b>No constituyen referencias bibliográficas</b> para incluir en el apartado de <em>Referencias</em> de un documento académico.
+    </p>
     <form id="tableFigureForm" class="form" novalidate>
       <fieldset>
         <legend>Información de la tabla o figura</legend>

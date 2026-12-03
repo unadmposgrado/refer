@@ -54,7 +54,7 @@ export function initAIDeclaration(container) {
       }
     </style>
     <p class="welcome-text ai-declaration-warning">
-      Las herramientas de Inteligencia Artificial Generativa <b>no se consideran autoras</b> de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y <b>declarar</b> su uso de manera transparente.
+      <b>Importante:</b> Las herramientas de Inteligencia Artificial Generativa <b>no se consideran autoras</b> de los trabajos académicos. Por ello, en lugar de elaborar referencias bibliográficas que les atribuyan la autoría del contenido generado, es importante reconocer y <b>declarar</b> su uso de manera transparente.
     </p>
     <div id="aiDeclarationInstructions" class="welcome-text">
       <b>Instrucciones:</b>

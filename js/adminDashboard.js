@@ -330,6 +330,9 @@ async function renderGlobalCitationHistory() {
           tema,
           prompt,
           llm_response,
+          organization_custom,
+          version,
+          consulta_fecha,
           model_name_custom,
           profiles(
             full_name,
@@ -485,6 +488,9 @@ async function renderGlobalCitationHistory() {
         user_id,
         model_id,
         model_name_custom,
+        organization_custom,
+        version,
+        consulta_fecha,
         models(name),
         profiles(full_name,email,tipo_usuario,division,programs(nombre, nivel, division))
       `) {
@@ -919,7 +925,7 @@ async function renderGlobalCitationHistory() {
       containerTbl.innerHTML = '<p>No hay registros.</p>';
       return;
     }
-    let html = '<table class="admin-table"><thead><tr><th class="history-date-col">Fecha</th><th>Usuario</th><th>Programa</th><th>Tipo</th><th>Modelo</th><th>Detalle</th></tr></thead><tbody>';
+    let html = '<table class="admin-table"><thead><tr><th class="history-date-col">Fecha</th><th>Usuario</th><th>Programa</th><th>Tipo</th><th>📖</th><th>Detalle</th></tr></thead><tbody>';
     pageItems.forEach(c => {
       // format fecha+hora sin segundos para el historial global
       const date = c.created_at ? new Date(c.created_at).toLocaleString('es-ES', {
@@ -947,6 +953,8 @@ async function renderGlobalCitationHistory() {
       let m = getNonIAModelIcon(rawType);
       if (rawType === 'ia') {
         m = c.models?.name || c.model_name_custom || 'Desconocido';
+      } else if (rawType === 'ai_declaration') {
+        m = '🤖';
       }
 
       const modelColor = rawType === 'ia'
