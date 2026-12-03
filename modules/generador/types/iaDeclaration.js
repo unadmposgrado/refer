@@ -59,10 +59,10 @@ export function initAIDeclaration(container) {
     <div id="aiDeclarationInstructions" class="welcome-text">
       <b>Instrucciones:</b>
       <ol>
-        <li>Selecciona todos los tipos de ayuda que hayas recibido de la inteligencia artificial generativa (puedes seleccionar más de uno).</li>
-        <li>Selecciona todas las herramientas de IA que hayas utilizado. Al seleccionar una herramienta, abajo aparecerán los campos relacionados que deberás llenar (Nombre de la herramienta, versión, fecha de uso).</li>
-        <li>Escribe el tema o actividad académica en la que utilizaste asistencia de la inteligencia artificial.</li>
-        <li>Da clic en el botón "Generar ejemplo"</li>
+        <li><b>Tipos de apoyo:</b> Selecciona todos los tipos de ayuda que hayas recibido de la inteligencia artificial generativa (puedes seleccionar más de uno).</li>
+        <li><b>Herramientas de IA:</b> Selecciona todas las herramientas de IA que hayas utilizado. Al seleccionar una herramienta, abajo aparecerán los campos relacionados que deberás llenar (Nombre de la herramienta, versión, fecha de uso).</li>
+        <li><b>Título del trabajo:</b> Escribe el nombre o título del trabajo para el cual utilizaste asistencia de la inteligencia artificial.</li>
+        <li><b>Generar ejemplo:</b> Da clic en el botón "Generar ejemplo"</li>
       </ol>
       <p>La aplicación generará un ejemplo de declaratoria de uso de Inteligencia Artificial Generativa. Podrás copiar el texto generado y adaptarlo para que describa fielmente el uso que hiciste de estas herramientas en tu actividad académica.</p>
     </div>
